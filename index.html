@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Ruchika Verma — Full-Stack Developer,  Python Engineer, AI/Ml Engineer"/>
+  <title>Ruchika Verma — Portfolio</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<!-- ══════════════════════════════════════════════════════
+     RV INTRO SPLASH SCREEN (shows on load/refresh)
+══════════════════════════════════════════════════════════ -->
+<div id="rv-splash">
+  <!-- Corner decorations -->
+  <div class="splash-corner c-tl"></div>
+  <div class="splash-corner c-tr"></div>
+  <div class="splash-corner c-bl"></div>
+  <div class="splash-corner c-br"></div>
+ 
+  <!-- Main logo block -->
+  <div class="splash-logo-wrap">
+    <div style="position:relative; display:flex; align-items:center; justify-content:center;">
+      <div class="splash-orbit"></div>
+      <div class="splash-orbit so2"></div>
+      <div class="splash-monogram">
+        <span class="splash-rv-text">RV</span>
+      </div>
+    </div>
+    <div class="splash-name">RUCHIKA VERMA</div>
+    <div class="splash-tagline">AI · ML · Developer</div>
+  </div>
+ 
+  <!-- Progress -->
+  <div class="splash-bar-wrap">
+    <div class="splash-bar-label">
+      <span>LOADING PORTFOLIO</span>
+      <span id="splash-pct">0%</span>
+    </div>
+    <div class="splash-bar-track">
+      <div class="splash-bar-fill" id="splash-bar-fill"></div>
+    </div>
+  </div>
+ 
+  <!-- Boot line -->
+  <div class="splash-lines">
+    <span id="splash-line" class="sl-active"></span>
+  </div>
+</div>
+<!-- ── CURSOR ─────────────────────────────────────────── -->
+<div id="rv-cursor"></div>
+<div id="rv-trail"></div>
+
+<!-- ── NEURAL CANVAS (Three.js) ──────────────────────── -->
+<canvas id="neural-canvas"></canvas>
+<div class="bg-overlay"></div>
+
+<!-- ══════════════════════════════════════════════════════
+     NAVIGATION
+══════════════════════════════════════════════════════════ -->
+<nav>
+  <div class="nav-brand">
+    <div class="nav-brand-dot"></div>
+    RUCHIKA VERMA
+  </div>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#stack">Stack</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact" class="nav-cta">Connect</a></li>
+  </ul>
+  <div class="hamburger" style="display:none; flex-direction:column; gap:5px; cursor:none; padding:4px;">
+    <span style="width:22px;height:2px;background:var(--text);border-radius:2px;display:block"></span>
+    <span style="width:22px;height:2px;background:var(--text);border-radius:2px;display:block"></span>
+    <span style="width:22px;height:2px;background:var(--text);border-radius:2px;display:block"></span>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════════════════
+     HERO
+══════════════════════════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-inner">
+
+    <!-- Left -->
+    <div>
+      <div class="hero-status">
+        <div class="hero-status-dot"></div>
+        Available for opportunities
+      </div>
+
+      <h1 class="hero-name">
+        RUCHIKA<br>
+        <span class="grad-v">VERMA</span>
+      </h1>
+
+      <div class="hero-sub-line"><span id="hero-tw"></span></div>
+
+      <p class="hero-desc">
+        Building & passionate about AI/ML, open source, and cloud-scale systems. Currently exploring Gen-AI & Agenti-AI models and real-world deployment.
+      </p>
+
+      <div class="hero-btns">
+        <a href="#projects" class="btn btn-glow">
+          <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+          View Projects
+        </a>
+        <a href="https://github.com/RuchikaaVerma" target="_blank" rel="noopener" class="btn btn-ghost">
+          <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+          GitHub
+        </a>
+        <a href="https://www.linkedin.com/in/ruchika-verma-888bb6309" target="_blank" rel="noopener" class="btn btn-ghost">
+          <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          LinkedIn
+        </a>
+      </div>
+    </div>
+
+    <!-- Right: 3D Orb with floating tech icons -->
+    <div class="hero-3d-scene">
+      <!-- Orbital rings -->
+      <div class="orbit-ring r3"></div>
+      <div class="orbit-ring r2"></div>
+      <div class="orbit-ring r1"></div>
+
+      <!-- Central orb -->
+      <div class="orb-core">
+        <div class="orb-initials"><span class="micon">🚀</span></div>
+      </div>
+
+      <!-- Floating tech icons -->
+      <div class="tech-float tf">
+        <div class="tech-icon-wrap">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg" width="28" alt="TensorFlow" onerror="this.parentNode.innerHTML='🧠'"/>
+        </div>
+        <div class="tech-label">TensorFlow</div>
+      </div>
+
+      <div class="tech-float py">
+        <div class="tech-icon-wrap">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" width="28" alt="Python" onerror="this.parentNode.innerHTML='🐍'"/>
+        </div>
+        <div class="tech-label">Python</div>
+      </div>
+
+      <div class="tech-float react">
+        <div class="tech-icon-wrap">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" width="28" alt="React" onerror="this.parentNode.innerHTML='⚛️'"/>
+        </div>
+        <div class="tech-label">React</div>
+      </div>
+
+    
+
+      <div class="tech-float flask-i">
+        <div class="tech-icon-wrap">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flask/flask-original.svg" width="28" alt="Flask" style="filter:invert(1) opacity(.8)" onerror="this.parentNode.innerHTML='⚗️'"/>
+        </div>
+        <div class="tech-label">Flask</div>
+      </div>
+
+      <div class="tech-float cv">
+        <div class="tech-icon-wrap">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/opencv/opencv-original.svg" width="28" alt="OpenCV" onerror="this.parentNode.innerHTML='👁️'"/>
+        </div>
+        <div class="tech-label">OpenCV</div>
+      </div>
+
+      <div class="tech-float sql-i">
+        <div class="tech-icon-wrap">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" width="28" alt="MySQL" onerror="this.parentNode.innerHTML='🗄️'"/>
+        </div>
+        <div class="tech-label">MySQL</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll hint -->
+  <div style="position:absolute; bottom:36px; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:8px; z-index:2; animation:fade-up 1s ease 1.2s both;">
+    <div style="width:1px; height:48px; background:linear-gradient(to bottom, var(--violet), transparent); animation:scroll-line 2s ease-in-out infinite;"></div>
+    <span style="font-family:var(--font-code); font-size:0.62rem; color:var(--muted); letter-spacing:3px; text-transform:uppercase;">scroll</span>
+  </div>
+</section>
+
+<style>
+@keyframes scroll-line { 0%,100%{transform:scaleY(0);transform-origin:top} 50%{transform:scaleY(1);transform-origin:top} }
+</style>
+
+<!-- ══════════════════════════════════════════════════════
+     TECH MARQUEE
+══════════════════════════════════════════════════════════ -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <div class="m-chip"><span class="micon">🐍</span> Python</div>
+    <div class="m-chip"><span class="micon">⚗️</span> Flask</div>
+    <div class="m-chip"><span class="micon">🧠</span> Machine Learning</div>
+    <div class="m-chip"><span class="micon">👁️</span> OpenCV</div>
+    <div class="m-chip"><span class="micon">☕</span> Java</div>
+    <div class="m-chip"><span class="micon">🗄️</span> MySQL</div>
+    <div class="m-chip"><span class="micon">☁️</span> Cloud Tech</div>
+    <div class="m-chip"><span class="micon">🔧</span> Git</div>
+    <div class="m-chip"><span class="micon">🚀</span> REST API</div>
+    <div class="m-chip"><span class="micon">🌐</span> Full-Stack</div>
+    <!-- duplicate -->
+    <div class="m-chip"><span class="micon">🐍</span> Python</div>
+    <div class="m-chip"><span class="micon">⚗️</span> Flask</div>
+    <div class="m-chip"><span class="micon">🧠</span> Machine Learning</div>
+    <div class="m-chip"><span class="micon">👁️</span> OpenCV</div>
+    <div class="m-chip"><span class="micon">☕</span> Java</div>
+    <div class="m-chip"><span class="micon">🗄️</span> MySQL</div>
+    <div class="m-chip"><span class="micon">☁️</span> Cloud Tech</div>
+    <div class="m-chip"><span class="micon">🔧</span> Git</div>
+    <div class="m-chip"><span class="micon">🚀</span> REST API</div>
+    <div class="m-chip"><span class="micon">🌐</span> Full-Stack</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     SKILLS
+══════════════════════════════════════════════════════════ -->
+<section id="skills">
+  <div class="container">
+    <div class="skills-intro">
+      <div class="reveal">
+        <p class="eyebrow">Expertise</p>
+        <h2 class="stitle">Tech <span class="grad-v">Capabilities</span></h2>
+      </div>
+    </div>
+
+    <div class="skills-3d-grid">
+
+      <!-- Languages -->
+      <div class="skill-card reveal">
+        <div class="sk-icon si-py">🐍</div>
+        <div class="sk-name">LANGUAGES</div>
+        <div class="sk-tags">
+          <span class="sk-tag sk-t">Python</span>
+          <span class="sk-tag sk-t">Java</span>
+          <span class="sk-tag sk-t">JavaScript</span>
+          <span class="sk-tag sk-t">HTML / CSS</span>
+        </div>
+      </div>
+
+      <!-- Backend -->
+      <div class="skill-card reveal d1">
+        <div class="sk-icon si-be">⚙️</div>
+        <div class="sk-name">BACKEND</div>
+        <div class="sk-tags">
+          <span class="sk-tag sk-v">Flask</span>
+          <span class="sk-tag sk-v">REST APIs</span>
+          <span class="sk-tag sk-v">Numpy</span>
+          <span class="sk-tag sk-v">ScikitLearn</span>
+          <span class="sk-tag sk-v">Pandas</span>
+        </div>
+      </div>
+
+      <!-- Frontend -->
+      <div class="skill-card reveal d2">
+        <div class="sk-icon si-fe">⚛️</div>
+        <div class="sk-name">FRONTEND</div>
+        <div class="sk-tags">
+          <span class="sk-tag sk-p">HTML5</span>
+          <span class="sk-tag sk-p">CSS3</span>
+          <span class="sk-tag sk-p">JavaScript</span>
+        </div>
+      </div>
+
+      <!-- AI/ML -->
+      <div class="skill-card reveal d3">
+        <div class="sk-icon si-ml">🤖</div>
+        <div class="sk-name">AI / ML</div>
+        <div class="sk-tags">
+          <span class="sk-tag sk-o">Machine Learning</span>
+          <span class="sk-tag sk-o">OpenCV</span>
+          <span class="sk-tag sk-o">HuggingFace</span>
+          <span class="sk-tag sk-o">Predictive Models</span>
+        </div>
+      </div>
+
+      <!-- Databases -->
+      <div class="skill-card reveal d4">
+        <div class="sk-icon si-db">🗄️</div>
+        <div class="sk-name">DATABASES</div>
+        <div class="sk-tags">
+          <span class="sk-tag sk-y">MySQL</span>
+          <span class="sk-tag sk-y">Oracle</span>
+          <span class="sk-tag sk-y">MongoDB</span>
+        </div>
+      </div>
+
+      <!-- Tools -->
+      <div class="skill-card reveal d5">
+        <div class="sk-icon si-to">🔧</div>
+        <div class="sk-name">TOOLS</div>
+        <div class="sk-tags">
+          <span class="sk-tag sk-p">Git / GitHub</span>
+          <span class="sk-tag sk-p">Cloud Tech</span>
+          <span class="sk-tag sk-p">OOP / DSA</span>
+          <span class="sk-tag sk-p">Canva</span>
+          <span class="sk-tag sk-p">Gamma</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     3D TECH ICON GRID
+══════════════════════════════════════════════════════════ -->
+<div class="icon-grid-section" id="stack">
+  <div class="container">
+    <div class="reveal" style="text-align:center; margin-bottom:8px;">
+      <p class="eyebrow" style="justify-content:center; display:flex;">Tech Stack</p>
+      <h2 class="stitle" style="text-align:center;">Full <span class="grad-t">Arsenal</span></h2>
+    </div>
+    <div class="icon-showcase">
+
+      <div class="tech-cube reveal" style="--icon-glow:rgba(45,212,191,.4); --icon-border:rgba(45,212,191,.5);">
+        <div class="cube-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" width="36" alt="Python" onerror="this.outerHTML='🐍'"/></div>
+        <div class="cube-label">Python</div>
+      </div>
+
+      <div class="tech-cube reveal d1" style="--icon-glow:rgba(123,92,255,.4); --icon-border:rgba(123,92,255,.5);">
+        <div class="cube-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flask/flask-original.svg" width="36" alt="Flask" style="filter:invert(1) opacity(.9)" onerror="this.outerHTML='⚗️'"/></div>
+        <div class="cube-label">Flask</div>
+      </div>
+
+      <div class="tech-cube reveal d2" style="--icon-glow:rgba(96,216,255,.4); --icon-border:rgba(96,216,255,.5);">
+        <div class="cube-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" width="36" alt="React" onerror="this.outerHTML='⚛️'"/></div>
+        <div class="cube-label">React</div>
+      </div>
+
+      <div class="tech-cube reveal d3" style="--icon-glow:rgba(249,115,22,.4); --icon-border:rgba(249,115,22,.5);">
+        <div class="cube-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" width="36" alt="Java" onerror="this.outerHTML='☕'"/></div>
+        <div class="cube-label">Java</div>
+      </div>
+
+      <div class="tech-cube reveal d4" style="--icon-glow:rgba(251,191,36,.4); --icon-border:rgba(251,191,36,.5);">
+        <div class="cube-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" width="36" alt="MySQL" onerror="this.outerHTML='🗄️'"/></div>
+        <div class="cube-label">MySQL</div>
+      </div>
+
+      <div class="tech-cube reveal d5" style="--icon-glow:rgba(236,72,153,.4); --icon-border:rgba(236,72,153,.5);">
+        <div class="cube-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/opencv/opencv-original.svg" width="36" alt="OpenCV" onerror="this.outerHTML='👁️'"/></div>
+        <div class="cube-label">OpenCV</div>
+      </div>
+
+    <!-- Canva -->
+<div class="tech-cube reveal" style="--icon-glow:rgba(255,111,97,.35);">
+  <div class="cube-icon">🎨</div>
+  <div class="cube-label">Canva</div>
+</div>
+
+<!-- VS Code -->
+<div class="tech-cube reveal" style="--icon-glow:rgba(0,122,204,.35);">
+  <div class="cube-icon">
+    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" width="36" alt="VS Code" onerror="this.outerHTML='💻'"/>
+  </div>
+  <div class="cube-label">VS Code</div>
+</div>
+
+<!-- AI Tools -->
+<div class="tech-cube reveal" style="--icon-glow:rgba(139,92,246,.35);">
+  <div class="cube-icon">🤖</div>
+  <div class="cube-label">AI Tools</div>
+</div>
+
+<!-- Kaggle -->
+<div class="tech-cube reveal" style="--icon-glow:rgba(32,182,255,.35);">
+  <div class="cube-icon">
+    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kaggle/kaggle-original.svg" width="36" alt="Kaggle" onerror="this.outerHTML='📊'"/>
+  </div>
+  <div class="cube-label">Kaggle</div>
+</div>
+
+<!-- Hugging Face -->
+<div class="tech-cube reveal" style="--icon-glow:rgba(255,205,86,.35);">
+  <div class="cube-icon">🤗</div>
+  <div class="cube-label">Hugging Face</div>
+</div>
+
+<!-- NumPy -->
+<div class="tech-cube reveal" style="--icon-glow:rgba(0,123,167,.35);">
+  <div class="cube-icon">
+    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg" width="36" alt="NumPy" onerror="this.outerHTML='🔢'"/>
+  </div>
+  <div class="cube-label">NumPy</div>
+</div>
+
+<!-- Pandas -->
+<div class="tech-cube reveal" style="--icon-glow:rgba(150,0,90,.35);">
+  <div class="cube-icon">
+    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg" width="36" alt="Pandas" onerror="this.outerHTML='🐼'"/>
+  </div>
+  <div class="cube-label">Pandas</div>
+</div>
+
+      <div class="tech-cube reveal d1" style="--icon-glow:rgba(249,115,22,.35);">
+        <div class="cube-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" width="36" alt="Git" onerror="this.outerHTML='🔧'"/></div>
+        <div class="cube-label">Git</div>
+      </div>
+
+      <div class="tech-cube reveal d2" style="--icon-glow:rgba(123,92,255,.35);">
+        <div class="cube-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" width="36" alt="GitHub" style="filter:invert(1) opacity(.85)" onerror="this.outerHTML='🐙'"/></div>
+        <div class="cube-label">GitHub</div>
+      </div>
+
+      <div class="tech-cube reveal d3" style="--icon-glow:rgba(96,216,255,.35);">
+        <div class="cube-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" width="36" alt="JS" onerror="this.outerHTML='🌐'"/></div>
+        <div class="cube-label">JavaScript</div>
+      </div>
+
+      <div class="tech-cube reveal d4" style="--icon-glow:rgba(251,191,36,.35);">
+        <div class="cube-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" width="36" alt="HTML5" onerror="this.outerHTML='📄'"/></div>
+        <div class="cube-label">HTML5</div>
+      </div>
+
+      <div class="tech-cube reveal d5" style="--icon-glow:rgba(236,72,153,.35);">
+        <div class="cube-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" width="36" alt="CSS3" onerror="this.outerHTML='🎨'"/></div>
+        <div class="cube-label">CSS3</div>
+      </div>
+
+      <div class="tech-cube reveal" style="--icon-glow:rgba(45,212,191,.35);">
+        <div class="cube-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" width="36" alt="MongoDB" onerror="this.outerHTML='🍃'"/></div>
+        <div class="cube-label">MongoDB</div>
+      </div>
+<div class="tech-cube reveal" style="--icon-glow:rgba(45,212,191,.35);">
+  <div class="cube-icon">
+    <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/openai.svg" width="36" alt="ChatGPT" onerror="this.outerHTML='🤖'"/>
+  </div>
+  <div class="cube-label">ChatGPT</div>
+</div>
+
+<div class="tech-cube reveal" style="--icon-glow:rgba(168,85,247,.35);">
+  <div class="cube-icon">
+    <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/anthropic.svg" width="36" alt="Claude" onerror="this.outerHTML='🧠'"/>
+  </div>
+  <div class="cube-label">Claude</div>
+</div>
+
+<div class="tech-cube reveal" style="--icon-glow:rgba(59,130,246,.35);">
+  <div class="cube-icon">
+    <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/google.svg" width="36" alt="Gemini" onerror="this.outerHTML='✨'"/>
+  </div>
+  <div class="cube-label">Gemini</div>
+</div>
+
+<div class="tech-cube reveal" style="--icon-glow:rgba(249,115,22,.35);">
+  <div class="cube-icon">
+    <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/microsoftoutlook.svg" width="36" alt="Outlook" onerror="this.outerHTML='📧'"/>
+  </div>
+  <div class="cube-label">Outlook</div>
+</div>
+
+<div class="tech-cube reveal" style="--icon-glow:rgba(12, 125, 87, 0.35);">
+  <div class="cube-icon">
+    <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/anaconda.svg" width="36" alt="Anaconda" onerror="this.outerHTML='🐍'"/>
+  </div>
+  <div class="cube-label">Anaconda</div>
+</div>
+      
+
+      <div class="tech-cube reveal d2" style="--icon-glow:rgba(249,115,22,.35);">
+        <div class="cube-icon" style="font-size:2rem;">☁️</div>
+        <div class="cube-label">Cloud</div>
+      </div>
+
+      <div class="tech-cube reveal d3" style="--icon-glow:rgba(96,216,255,.35);">
+        <div class="cube-icon" style="font-size:2rem;">🚀</div>
+        <div class="cube-label">REST API</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+PROJECTS
+══════════════════════════════════════════════════════════ -->
+<section id="projects">
+  <div class="container">
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:end; margin-bottom:56px;">
+      <div class="reveal">
+        <p class="eyebrow">Work</p>
+        <h2 class="stitle">GitHub <span class="grad-v">Projects</span></h2>
+      </div>
+      <p class="ssub reveal d2">Real repositories — AI voting systems, predictive maintenance, health apps, computer vision, and full-stack Flask projects.</p>
+    </div>
+
+    <div class="proj-grid">
+
+      <!-- SentinelVote-AI -->
+      <div class="proj-card reveal">
+        <div class="proj-glow"></div>
+        <div class="proj-top">
+          <div class="proj-emoji-box">🗳️</div>
+          <div class="proj-links">
+            <a href="https://github.com/RuchikaaVerma/SentinelVote-AI" target="_blank" rel="noopener" class="proj-link">
+              <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            </a>
+          </div>
+        </div>
+        <h3 class="proj-title">SentinelVote-AI</h3>
+        <p class="proj-desc">A next-generation electronic voting platform that combines facial recognition, behavioral AI, and blockchain audit trails to create a tamper-proof, transparent, and trustworthy voting system.</p>
+        <div class="proj-stack">
+          <span class="s-tag">Python</span><span class="s-tag">Flask</span><span class="s-tag">AI/ML</span><span class="s-tag">Security</span>
+        <a href="https://github.com/RuchikaaVerma/SentinelVote-AI"  target="_blank" rel="noopener" class="btn btn-glow" style="margin-top:4px">
+          View Repo →
+        </a>
+        </div>
+      </div>
+
+      <!-- Autonomous Predictive Maintenance -->
+      <div class="proj-card reveal d1">
+        <div class="proj-glow" style="background:radial-gradient(circle,rgba(236,72,153,.1),transparent 70%)"></div>
+        <div class="proj-top">
+          <div class="proj-emoji-box" style="background:rgba(236,72,153,.1); border-color:rgba(236,72,153,.25)">🔮</div>
+          <div class="proj-links">
+            <a href="https://github.com/RuchikaaVerma/Autonomous-predictive-maintenance" target="_blank" rel="noopener" class="proj-link">
+              <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            </a>
+          </div>
+        </div>
+        <h3 class="proj-title">Autonomous Predictive Maintenance</h3>
+        <p class="proj-desc">ML-driven system that autonomously monitors machinery and predicts failures before they occur using sensor data, reducing downtime and operational costs through proactive interventions.</p>
+        <div class="proj-stack">
+          <span class="s-tag">Python</span><span class="s-tag">ML</span><span class="s-tag">Predictive AI</span><span class="s-tag">Automation</span>
+      <a href="https://github.com/RuchikaaVerma/Autonomous-predictive-maintenance"  target="_blank" rel="noopener" class="btn btn-glow" style="margin-top:4px">
+          View Repo →
+        </a>
+      </div>
+      </div>
+
+      <!-- PersonalizedU -->
+      <div class="proj-card reveal d2">
+        <div class="proj-glow" style="background:radial-gradient(circle,rgba(45,212,191,.1),transparent 70%)"></div>
+        <div class="proj-top">
+          <div class="proj-emoji-box" style="background:rgba(45,212,191,.1); border-color:rgba(45,212,191,.25)">🎓</div>
+          <div class="proj-links">
+            <a href="https://github.com/RuchikaaVerma/PersonalizedU" target="_blank" rel="noopener" class="proj-link">
+              <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            </a>
+          </div>
+        </div>
+        <h3 class="proj-title">PersonalizedU</h3>
+        <p class="proj-desc">Personalized learning platform that adapts educational content to each user using intelligent recommendation algorithms, user profiling, and Flask-powered backend APIs.</p>
+        <div class="proj-stack">
+          <span class="s-tag">React</span><span class="s-tag">Flask</span><span class="s-tag">Python</span><span class="s-tag">Education AI</span>
+        <a href="https://github.com/RuchikaaVerma/PersonalizedU" target="_blank" rel="noopener" class="btn btn-glow" style="margin-top:4px">
+          View Repo →
+        </a>
+      </div>
+      </div>
+
+      <!-- SmartSehat -->
+      <div class="proj-card reveal d3">
+        <div class="proj-glow" style="background:radial-gradient(circle,rgba(251,191,36,.08),transparent 70%)"></div>
+        <div class="proj-top">
+          <div class="proj-emoji-box" style="background:rgba(251,191,36,.08); border-color:rgba(251,191,36,.2)">🏥</div>
+          <div class="proj-links">
+            <a href="https://github.com/RuchikaaVerma/SmartSehat" target="_blank" rel="noopener" class="proj-link">
+              <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            </a>
+          </div>
+        </div>
+        <h3 class="proj-title">SmartSehat</h3>
+        <p class="proj-desc">Advanced ML meets grassroots healthcare. Symptom diagnosis · Posture analysis · Nutrition detection · Medical report explanation.</p>
+        <div class="proj-stack">
+          <span class="s-tag">Python</span><span class="s-tag">Flask</span><span class="s-tag">Health Tech</span>
+          <a href="https://github.com/RuchikaaVerma/SmartSehat" target="_blank" rel="noopener" class="btn btn-glow" style="margin-top:4px">
+          View Repo →
+        </a>
+        </div>
+      </div>
+
+      <!-- Open-CV -->
+      <div class="proj-card reveal d4">
+        <div class="proj-glow" style="background:radial-gradient(circle,rgba(236,72,153,.1),transparent 70%)"></div>
+        <div class="proj-top">
+          <div class="proj-emoji-box" style="background:rgba(236,72,153,.1); border-color:rgba(236,72,153,.25)">👁️</div>
+          <div class="proj-links">
+            <a href="https://github.com/RuchikaaVerma/Open-CV" target="_blank" rel="noopener" class="proj-link">
+              <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            </a>
+          </div>
+        </div>
+        <h3 class="proj-title">Open-CV</h3>
+        <p class="proj-desc">Computer vision experiments using OpenCV — image processing, object detection, face recognition, and real-time video analysis. Includes augmentation pipelines and preprocessing utilities.</p>
+        <div class="proj-stack">
+          <span class="s-tag">Python</span><span class="s-tag">OpenCV</span><span class="s-tag">Computer Vision</span><span class="s-tag">NumPy</span>
+          <a href="https://github.com/RuchikaaVerma/Open-CV/tree/master" target="_blank" rel="noopener" class="btn btn-glow" style="margin-top:4px">
+          View Repo →
+        </a>
+        </div>
+      </div>
+
+      <!-- More CTA -->
+      <div class="proj-card more-proj reveal d5">
+        <div style="font-size:2.8rem">🚀</div>
+        <h3 class="proj-title" style="color:var(--violet2)">+ More on GitHub</h3>
+        <p class="proj-desc">Py-Projects, Flask experiments, Py-Libraries and more.</p>
+        <a href="https://github.com/RuchikaaVerma" target="_blank" rel="noopener" class="btn btn-glow" style="margin-top:4px">
+          View All Repos →
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     ABOUT
+══════════════════════════════════════════════════════════ -->
+<section id="about">
+  <div class="container">
+    <div class="reveal"><p class="eyebrow">About</p><h2 class="stitle">Developer,<br><span class="grad-t">builder</span>, dreamer.</h2></div>
+    <div class="about-grid">
+
+      <div>
+        <div class="about-text reveal d1">
+          <p>I'm <strong>Ruchika Verma</strong> — a developer passionate about building intelligent, end-to-end systems. I work across <strong>Python,Flask & PyLibaries</strong> backends, <strong>HTML,CSS & JS</strong> frontends, <strong>AI/ML</strong> pipelines.
+          <p>My GitHub spans AI-powered voting systems, predictive maintenance ML models, computer vision tools, and health platforms. I love open source and am always looking to collaborate on challenging Python and backend projects.</p>
+          <p>Outside of code I love <strong>drawing,crafting</strong> ✨ — and I bring that same creative energy to every interface and system I build.</p>
+        </div>
+        <div class="about-pills reveal d2">
+          <span class="a-pill">📚 Lifelong Learner</span>
+          <span class="a-pill">🌐 Open Source</span>
+          <span class="a-pill">🤝 Collaborations</span>
+          <span class="a-pill">🤖 AI/ML Explorer</span>
+        </div>
+      </div>
+
+      <div class="stats-3d reveal d2">
+        <div class="stat-3d">
+          <span class="stat-big grad-v">9+</span>
+          <div class="stat-lbl">GitHub Repositories</div>
+        </div>
+        <div class="stat-3d">
+          <span class="stat-big grad-t">2+</span>
+          <div class="stat-lbl">AI / ML Projects</div>
+        </div>
+        <div class="stat-3d">
+          <span class="stat-big grad-o">6+</span>
+          <div class="stat-lbl">Tech Stacks</div>
+        </div>
+        <div class="stat-3d">
+          <span class="stat-big" style="color:var(--pink2); text-shadow:0 0 20px rgba(236,72,153,.4)">🔥</span>
+          <div class="stat-lbl">Always Levelling Up</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     CONTACT
+══════════════════════════════════════════════════════════ -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-wrap">
+      <div class="reveal">
+        <p class="eyebrow" style="justify-content:center;display:flex;">Connect</p>
+        <h2 class="stitle" style="text-align:center; font-size:clamp(2rem,4vw,3.2rem)">
+          Let's build something<br><span class="grad-v">extraordinary together</span>
+        </h2>
+        <p class="ssub" style="margin:14px auto 0; text-align:center;">
+          Open to collaborations, AI/ML projects, backend opportunities, and open-source work.
+        </p>
+      </div>
+      <div class="contact-cards reveal d2">
+        <a href="https://github.com/RuchikaaVerma" target="_blank" rel="noopener" class="c-card">
+          <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+          GitHub
+        </a>
+        <a href="https://www.linkedin.com/in/ruchika-verma-888bb6309" target="_blank" rel="noopener" class="c-card">
+          <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          LinkedIn
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════════════════ -->
+<footer>
+ 
+  <p><a href="https://github.com/RuchikaaVerma" target="_blank"></p>
+  <div class="back-top" title="Back to top">
+    <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"/></svg>
+  </div>
+</footer>
+
+<!-- Three.js CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
